@@ -4,6 +4,8 @@ import com.example.entity.Account;
 import com.example.entity.Message;
 import java.util.List;
 
+import javax.websocket.server.PathParam;
+
 // Services
 import com.example.service.AccountService;
 import com.example.service.MessageService;
@@ -71,5 +73,11 @@ public class SocialMediaController {
     @PatchMapping("/messages/{message_id}")
     public Integer updateMessage(@PathVariable Integer message_id, @RequestBody Message newMessage) {
         return messageService.updateMessageById(message_id, newMessage);
+    }
+
+    // Question 8
+    @GetMapping("/accounts/{account_id}/messages")
+    public List<Message> getMessagesByUsers(@PathVariable Integer account_id) {
+        return messageService.getMessagesByUsers(account_id);
     }
 }

@@ -18,4 +18,10 @@ public class GlobalExceptionHandler {
     public String handleUnauthorized(UnauthorizedAccessException ux) {
         return ux.getMessage();
     }
+
+    @ExceptionHandler(ClientErrorException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String handleClientError(ClientErrorException ux) {
+        return ux.getMessage();
+    }
 }

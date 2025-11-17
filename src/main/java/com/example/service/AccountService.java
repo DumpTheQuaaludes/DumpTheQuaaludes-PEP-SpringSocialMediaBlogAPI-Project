@@ -42,8 +42,8 @@ public class AccountService {
 
     /*
      * this method will check if the username and password are valid inputs
-     * 
-     * @returns true if account and password are valid
+     * @param Account
+     * @return true
      */
     public boolean checkInput(Account account) {
         // validate password

@@ -60,4 +60,10 @@ public class SocialMediaController {
     public Message getMessageById(@PathVariable Integer message_id) {
         return messageService.getMessageByID(message_id);
     }
+
+    // Question 6
+    @DeleteMapping("/messages/{message_id}")
+    public Integer deletMessage(@PathVariable int message_id) {
+        return messageService.deletMessageById(message_id);
+    }
 }

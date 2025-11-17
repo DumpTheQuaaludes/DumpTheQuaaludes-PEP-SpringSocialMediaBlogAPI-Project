@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.entity.Message;
 import com.example.entity.Account;
+import java.util.List;
 
 import com.example.exception.ClientErrorException;
 import com.example.repository.AccountRepository;
@@ -61,16 +62,29 @@ public class MessageService {
 
         // check if the message is blank
         if (isMessageEmpty(message)) {
-            throw new ClientErrorException();
+            throw new ClientErrorException(); // throw 400
         }
 
         // check if the username does NOT exist
         // return false 400
         Account user = accountRepository.findById(message.getPostedBy()).orElse(null);
         if (user == null) {
-            throw new ClientErrorException();
+            throw new ClientErrorException(); // throw 400
         }
 
-        return messageRepository.save(message);
+        return messageRepository.save(message); // should return with 200
     }
+
+    //
+    // QUESTION 4
+    //
+    /*
+     * This method will get all messages from the database
+     * return List<Message>
+     */
+    public List<Message> getAllMessages() {
+
+        return messageRepository.findAll();
+    }
+
 }

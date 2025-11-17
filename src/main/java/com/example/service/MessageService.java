@@ -156,7 +156,8 @@ public class MessageService {
     // Question 8
     //
     /* 
-     * 
+     * @param integer
+     * @return List<Message>
     */
 
     public List<Message> getMessagesByUsers(Integer account_id) {

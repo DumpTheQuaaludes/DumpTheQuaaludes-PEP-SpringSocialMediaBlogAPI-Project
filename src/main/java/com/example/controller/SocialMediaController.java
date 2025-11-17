@@ -63,7 +63,13 @@ public class SocialMediaController {
 
     // Question 6
     @DeleteMapping("/messages/{message_id}")
-    public Integer deletMessage(@PathVariable int message_id) {
-        return messageService.deletMessageById(message_id);
+    public Integer deleteMessageById(@PathVariable Integer message_id) {
+        return messageService.deleteMessageById(message_id);
+    }
+
+    // Question 7
+    @PatchMapping("/messages/{message_id}")
+    public Integer updateMessage(@PathVariable Integer message_id, @RequestBody Message newMessage) {
+        return messageService.updateMessageById(message_id, newMessage);
     }
 }

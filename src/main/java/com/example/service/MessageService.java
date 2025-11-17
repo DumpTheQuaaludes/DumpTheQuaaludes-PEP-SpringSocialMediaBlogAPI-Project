@@ -100,13 +100,51 @@ public class MessageService {
         return messageRepository.findById(message_id).orElse(null);
     }
 
-    public Integer deletMessageById(int message_id) {
+    //
+    // QUESTION 6
+    //
+    /*
+     * This method will check and see if a message exists if the message exists
+     * then delete that message, otherwise, return an empty body
+     * 
+     * @return 1 (for number of rows changed)
+     */
+    public Integer deleteMessageById(Integer message_id) {
 
         if (!messageRepository.existsById(message_id)) {
             return null;
         }
 
         messageRepository.deleteById(message_id);
+
+        return 1;
+    }
+
+    //
+    // QUESTION 7
+    //
+    /*
+     * This method will
+     */
+
+    public Integer updateMessageById(Integer message_id, Message newMessage) {
+
+        // checks if ID even exists
+        Message updatedMessage = messageRepository.findById(message_id).orElseThrow(ClientErrorException::new);
+
+        // checks if the message is within limit
+        if (isMessageBeyondLimit(newMessage)) {
+            throw new ClientErrorException();
+        }
+
+        // checks if message is empty
+        if (isMessageEmpty(newMessage)) {
+            throw new ClientErrorException();
+        }
+
+        updatedMessage.setMessageText(newMessage.getMessageText());
+
+        messageRepository.save(updatedMessage);
 
         return 1;
     }

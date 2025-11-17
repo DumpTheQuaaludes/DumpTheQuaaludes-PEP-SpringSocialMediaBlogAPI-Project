@@ -30,4 +30,10 @@ public class SocialMediaController {
     public Account register(@RequestBody Account account) {
         return accountService.registerUser(account);
     }
+
+    @PostMapping("/login")
+    public Account login(@RequestBody Account account) {
+        return accountService.loginUser(account);
+    }
+
 }

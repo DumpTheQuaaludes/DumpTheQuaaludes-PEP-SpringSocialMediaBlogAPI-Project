@@ -2,6 +2,7 @@ package com.example.service;
 
 import com.example.entity.Account;
 import com.example.exception.DuplicateUsernameException;
+import com.example.exception.UnauthorizedAccessException;
 import com.example.repository.AccountRepository;
 import com.example.exception.DuplicateUsernameException;
 
@@ -25,21 +26,28 @@ public class AccountService {
      * This method will retrieve all accounts from the Account database table
      * 
      * @return All of the accounts
+     * 
+     * public List<Account> getAllAccounts() {
+     * return accountRepository.findAll();
+     * }
      */
-    public List<Account> getAllAccounts() {
-        return accountRepository.findAll();
-    }
 
     /*
      * This method will check and see if a username appears in the
      */
     public boolean doesUsernameExist(Account account) {
-        List<Account> all_users = getAllAccounts();
+        return accountRepository.findByUsername(account.getUsername()) != null;
+    }
 
-        for (Account user : all_users) {
-            if (user.getUsername().equals(account.getUsername())) {
-                return true;
-            }
+    public boolean checkInput(Account account) {
+        // validate password
+        if (account.getPassword() == null || account.getPassword().length() < 4) {
+            return true;
+        }
+
+        // validate username
+        if (account.getUsername() == null || account.getUsername().trim().isEmpty()) {
+            return true;
         }
 
         return false;
@@ -54,13 +62,7 @@ public class AccountService {
      */
     public Account registerUser(Account account) {
 
-        // validate password
-        if (account.getPassword() == null || account.getPassword().length() < 4) {
-            return null;
-        }
-
-        // validate username
-        if (account.getUsername() == null || account.getUsername().trim().isEmpty()) {
+        if (checkInput(account)) {
             return null;
         }
 
@@ -71,4 +73,20 @@ public class AccountService {
         return accountRepository.save(account);
     }
 
+    public Account loginUser(Account account) {
+        if (checkInput(account)) {
+            throw new UnauthorizedAccessException();
+        }
+
+        Account currentAccount = accountRepository.findByUsername(account.getUsername());
+        if (currentAccount == null) {
+            throw new UnauthorizedAccessException();
+        }
+
+        if (!currentAccount.getPassword().equals(account.getPassword())) {
+            throw new UnauthorizedAccessException();
+        }
+
+        return currentAccount;
+    }
 }

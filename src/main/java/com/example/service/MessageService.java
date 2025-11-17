@@ -87,4 +87,16 @@ public class MessageService {
         return messageRepository.findAll();
     }
 
+    //
+    // QUESTION 5
+    //
+    /*
+     * This method will return a message given that message's ID value
+     * 
+     * @return message
+     */
+    public Message getMessageByID(Integer message_id) {
+
+        return messageRepository.findById(message_id).orElse(null);
+    }
 }

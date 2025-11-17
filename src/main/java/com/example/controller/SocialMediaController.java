@@ -54,4 +54,10 @@ public class SocialMediaController {
     public List<Message> getAllMessages() {
         return messageService.getAllMessages();
     }
+
+    // Question 5
+    @GetMapping("/messages/{message_id}")
+    public Message getMessageById(@PathVariable Integer message_id) {
+        return messageService.getMessageByID(message_id);
+    }
 }

@@ -1,6 +1,8 @@
 package com.example.controller;
 
 import com.example.entity.Account;
+import com.example.entity.Message;
+
 // Services
 import com.example.service.AccountService;
 import com.example.service.MessageService;
@@ -21,19 +23,25 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class SocialMediaController {
     private final AccountService accountService;
+    private final MessageService messageService;
 
-    public SocialMediaController(AccountService accountService) {
+    public SocialMediaController(AccountService accountService, MessageService messageService) {
         this.accountService = accountService;
+        this.messageService = messageService;
     }
 
     @PostMapping("/register")
-    public Account register(@RequestBody Account account) {
+    public Account postRegister(@RequestBody Account account) {
         return accountService.registerUser(account);
     }
 
     @PostMapping("/login")
-    public Account login(@RequestBody Account account) {
+    public Account postLogin(@RequestBody Account account) {
         return accountService.loginUser(account);
     }
 
+    @PostMapping("/messages")
+    public Message postMessage(@RequestBody Message message) {
+        return messageService.createMessage(message);
+    }
 }

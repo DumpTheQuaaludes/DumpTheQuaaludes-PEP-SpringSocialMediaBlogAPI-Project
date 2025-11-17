@@ -124,7 +124,10 @@ public class MessageService {
     // QUESTION 7
     //
     /*
-     * This method will
+     * This method will update a message given an ID and a message through
+     * RequestBody
+     * 
+     * @return 1
      */
 
     public Integer updateMessageById(Integer message_id, Message newMessage) {
@@ -147,5 +150,16 @@ public class MessageService {
         messageRepository.save(updatedMessage);
 
         return 1;
+    }
+
+    //
+    // Question 8
+    //
+    /* 
+     * 
+    */
+
+    public List<Message> getMessagesByUsers(Integer account_id) {
+        return messageRepository.findByPostedBy(account_id);
     }
 }

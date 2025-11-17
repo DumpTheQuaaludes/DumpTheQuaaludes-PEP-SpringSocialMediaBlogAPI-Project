@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.entity.Account;
 import com.example.entity.Message;
+import java.util.List;
 
 // Services
 import com.example.service.AccountService;
@@ -30,18 +31,27 @@ public class SocialMediaController {
         this.messageService = messageService;
     }
 
+    // Question 1
     @PostMapping("/register")
     public Account postRegister(@RequestBody Account account) {
         return accountService.registerUser(account);
     }
 
+    // Question 2
     @PostMapping("/login")
     public Account postLogin(@RequestBody Account account) {
         return accountService.loginUser(account);
     }
 
+    // Question 3
     @PostMapping("/messages")
     public Message postMessage(@RequestBody Message message) {
         return messageService.createMessage(message);
+    }
+
+    // Question 4
+    @GetMapping("/messages")
+    public List<Message> getAllMessages() {
+        return messageService.getAllMessages();
     }
 }

@@ -1,16 +1,14 @@
 package com.example.service;
 
 import com.example.entity.Account;
+import com.example.exception.DuplicateUsernameException;
 import com.example.repository.AccountRepository;
+import com.example.exception.DuplicateUsernameException;
 
 import org.springframework.beans.factory.annotation.Autowired;
-//import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
-//import java.sql.Connection;
 import java.util.List;
-//import javax.transaction.Transactional;
-
 import javax.transaction.Transactional;
 
 @Service
@@ -32,6 +30,9 @@ public class AccountService {
         return accountRepository.findAll();
     }
 
+    /*
+     * This method will check and see if a username appears in the
+     */
     public boolean doesUsernameExist(Account account) {
         List<Account> all_users = getAllAccounts();
 
@@ -64,7 +65,7 @@ public class AccountService {
         }
 
         if (doesUsernameExist(account)) {
-            return null;
+            throw new DuplicateUsernameException(account.getUsername());
         }
 
         return accountRepository.save(account);

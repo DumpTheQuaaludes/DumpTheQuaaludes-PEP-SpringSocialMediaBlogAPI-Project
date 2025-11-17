@@ -99,4 +99,15 @@ public class MessageService {
 
         return messageRepository.findById(message_id).orElse(null);
     }
+
+    public Integer deletMessageById(int message_id) {
+
+        if (!messageRepository.existsById(message_id)) {
+            return null;
+        }
+
+        messageRepository.deleteById(message_id);
+
+        return 1;
+    }
 }
